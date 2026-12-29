@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    @apply min-h-screen bg-[#050507] font-sans text-[#E5E7EB] antialiased;
+  }
+}
+
+@keyframes studioStepEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .studio-step-enter {
+    animation: studioStepEnter 220ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-step-enter {
+    animation: none;
+  }
+}
+
+@import "./styles/steam-vgui2.css";

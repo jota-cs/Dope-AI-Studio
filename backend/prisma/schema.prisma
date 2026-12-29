@@ -1,0 +1,79 @@
+// This is your Prisma schema file for 100% Localhost SQLite mode.
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native"]
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  generations   Generation[]
+  videoProjects VideoProject[]
+
+  @@map("users")
+}
+
+model Generation {
+  id        String   @id @default(uuid())
+  prompt    String
+  response  String
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("generations")
+}
+
+model VideoProject {
+  id          String   @id @default(uuid())
+  title       String
+  subreddit   String
+  aspectRatio String
+  visualMode  String
+  voiceName   String
+  scriptData  String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt(sort: Desc)])
+  @@map("video_projects")
+}
+
+model RedditPost {
+  id              String   @id @default(uuid())
+  redditId        String   @unique
+  subreddit       String
+  title           String
+  author          String
+  ups             Int      @default(0)
+  numComments     Int      @default(0)
+  permalink       String
+  selftext        String   @default("")
+  topCommentsJson String?
+  source          String   @default("batch")
+  sourceFile      String?
+  extractedAt     DateTime @default(now())
+  usedCount       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([subreddit, ups(sort: Desc)])
+  @@index([extractedAt(sort: Desc)])
+  @@map("reddit_posts")
+}

@@ -1,0 +1,51 @@
+# Dependências e builds
+node_modules/
+dist/
+dist-ssr/
+build/
+*.tsbuildinfo
+
+# Segredos e variáveis locais (preserva .env.example)
+.env
+.env.*
+!.env.example
+*.local
+
+# Banco SQLite local
+backend/prisma/*.db
+backend/prisma/*.db-journal
+*.db
+*.db-journal
+
+# Saídas renderizadas e vídeos locais
+renders/
+exports/
+*.mp4
+*.webm
+*.mov
+*.mkv
+
+# Biblioteca de mídia local (starter pack é baixado automaticamente por npm run setup)
+media/sfx/starter/
+media/sfx/openverse/
+media/sfx/custom/*
+!media/sfx/custom/.gitkeep
+media/backgrounds/*
+!media/backgrounds/.gitkeep
+
+# Extrator Python (Reddit) e ambientes virtuais
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+RedditUltimateContentExtractor/data/
+RedditUltimateContentExtractor/downloaded_files/
+RedditUltimateContentExtractor/output_lotes/
+RedditUltimateContentExtractor/*.json
+
+# Logs e SO
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

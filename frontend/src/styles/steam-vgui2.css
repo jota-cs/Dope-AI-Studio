@@ -1,0 +1,1364 @@
+/* ==========================================================================
+   CLASSIC STEAM (VGUI2, 2003–2009 / Half-Life 2) — Isolated Optional Theme
+   INVARIANT: EVERY SINGLE selector in this file MUST be strictly scoped
+   under `html[data-theme="steam-vgui2"]`. Zero unscoped rules allowed.
+   Unlayered intentionally so it overrides Tailwind v4 @layer utilities ONLY
+   when the user explicitly toggles VGUI2 mode ON.
+   ========================================================================== */
+
+/* 1. Palette Tokens & Root Reset */
+html[data-theme="steam-vgui2"] {
+  --vgui-bg-main: #4C5844;
+  --vgui-bg-panel: #46503F;
+  --vgui-bg-inset: #3E4637;
+  --vgui-bg-deep: #282E22;
+  --vgui-bg-hover: #5A6A50;
+  --vgui-border-light: #889180;
+  --vgui-border-dark: #282E22;
+  --vgui-divider-light: #64705B;
+  --vgui-text-main: #D8DED3;
+  --vgui-text-muted: #A0AA95;
+  --vgui-text-disabled: #2E3529;
+  --vgui-text-disabled-shadow: #5E6B56;
+  --vgui-accent: #C4B550;
+  --vgui-accent-hover: #DFCE62;
+  --vgui-selected-bg: #958831;
+  --vgui-selected-text: #FFFFFF;
+  --vgui-success: #8BC53F;
+  --vgui-error: #C94A38;
+
+  background-color: var(--vgui-bg-deep) !important;
+  color: var(--vgui-text-main) !important;
+  font-family: Tahoma, Verdana, Arial, sans-serif !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+  -webkit-font-smoothing: none !important;
+  scrollbar-width: auto;
+  scrollbar-color: var(--vgui-bg-main) var(--vgui-bg-deep);
+}
+
+html[data-theme="steam-vgui2"] body {
+  background-color: var(--vgui-bg-deep) !important;
+  background-image: none !important;
+  color: var(--vgui-text-main) !important;
+  font-family: Tahoma, Verdana, Arial, sans-serif !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+  -webkit-font-smoothing: none !important;
+}
+
+/* 2. Strict Square Geometry, Zero Blur/Shadow/Transition/Animation */
+html[data-theme="steam-vgui2"],
+html[data-theme="steam-vgui2"] *,
+html[data-theme="steam-vgui2"] *::before,
+html[data-theme="steam-vgui2"] *::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: none !important;
+  animation: none !important;
+  background-image: none !important;
+}
+
+/* Strip modern opaque/translucent slate wrappers so VGUI2 olive reads cleanly */
+html[data-theme="steam-vgui2"] > body > #root > div {
+  background-color: var(--vgui-bg-deep) !important;
+  color: var(--vgui-text-main) !important;
+}
+
+/* 3. Classic 16px Square Scrollbars (WebKit) */
+html[data-theme="steam-vgui2"] * {
+  scrollbar-width: auto;
+  scrollbar-color: var(--vgui-bg-main) var(--vgui-bg-deep);
+}
+
+html[data-theme="steam-vgui2"]::-webkit-scrollbar,
+html[data-theme="steam-vgui2"] *::-webkit-scrollbar {
+  width: 16px !important;
+  height: 16px !important;
+  background-color: var(--vgui-bg-deep) !important;
+}
+
+html[data-theme="steam-vgui2"]::-webkit-scrollbar-track,
+html[data-theme="steam-vgui2"] *::-webkit-scrollbar-track {
+  background-color: var(--vgui-bg-deep) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+}
+
+html[data-theme="steam-vgui2"]::-webkit-scrollbar-thumb,
+html[data-theme="steam-vgui2"] *::-webkit-scrollbar-thumb {
+  background-color: var(--vgui-bg-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"]::-webkit-scrollbar-thumb:hover,
+html[data-theme="steam-vgui2"] *::-webkit-scrollbar-thumb:hover {
+  background-color: var(--vgui-bg-hover) !important;
+}
+
+html[data-theme="steam-vgui2"]::-webkit-scrollbar-button,
+html[data-theme="steam-vgui2"] *::-webkit-scrollbar-button {
+  background-color: var(--vgui-bg-main) !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"]::-webkit-scrollbar-corner,
+html[data-theme="steam-vgui2"] *::-webkit-scrollbar-corner {
+  background-color: var(--vgui-bg-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+/* 4. Typography & Compact 2004 Desktop Density */
+html[data-theme="steam-vgui2"] body,
+html[data-theme="steam-vgui2"] button,
+html[data-theme="steam-vgui2"] input,
+html[data-theme="steam-vgui2"] select,
+html[data-theme="steam-vgui2"] textarea,
+html[data-theme="steam-vgui2"] label,
+html[data-theme="steam-vgui2"] p,
+html[data-theme="steam-vgui2"] span,
+html[data-theme="steam-vgui2"] li,
+html[data-theme="steam-vgui2"] a {
+  font-family: Tahoma, Verdana, Arial, sans-serif !important;
+  -webkit-font-smoothing: none !important;
+}
+
+html[data-theme="steam-vgui2"] code,
+html[data-theme="steam-vgui2"] pre,
+html[data-theme="steam-vgui2"] .font-mono,
+html[data-theme="steam-vgui2"] .font-mono * {
+  font-family: Consolas, "Courier New", monospace !important;
+}
+
+html[data-theme="steam-vgui2"] h1 {
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] header h1 {
+  color: var(--vgui-accent) !important;
+}
+
+html[data-theme="steam-vgui2"] h2 {
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] h3,
+html[data-theme="steam-vgui2"] h4 {
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] a {
+  color: var(--vgui-accent) !important;
+}
+
+html[data-theme="steam-vgui2"] a:hover {
+  color: var(--vgui-accent-hover) !important;
+}
+
+/* Tighten modern airy paddings & vertical rhythm to 2004 desktop density */
+html[data-theme="steam-vgui2"] header > div {
+  padding: 6px 10px !important;
+  gap: 6px !important;
+}
+
+html[data-theme="steam-vgui2"] main {
+  padding: 8px 10px !important;
+}
+
+html[data-theme="steam-vgui2"] .p-6 {
+  padding: 10px !important;
+}
+
+html[data-theme="steam-vgui2"] .p-5 {
+  padding: 10px !important;
+}
+
+html[data-theme="steam-vgui2"] .p-4 {
+  padding: 8px !important;
+}
+
+html[data-theme="steam-vgui2"] .p-3\.5 {
+  padding: 7px !important;
+}
+
+html[data-theme="steam-vgui2"] .p-3 {
+  padding: 6px !important;
+}
+
+html[data-theme="steam-vgui2"] .space-y-6 > :not(:first-child) {
+  margin-top: 8px !important;
+}
+
+html[data-theme="steam-vgui2"] .space-y-5 > :not(:first-child) {
+  margin-top: 8px !important;
+}
+
+html[data-theme="steam-vgui2"] .space-y-4 > :not(:first-child) {
+  margin-top: 7px !important;
+}
+
+html[data-theme="steam-vgui2"] .gap-6 {
+  gap: 10px !important;
+}
+
+html[data-theme="steam-vgui2"] .gap-5 {
+  gap: 8px !important;
+}
+
+/* Remap bright modern Tailwind text colors into cohesive VGUI2 olive palette */
+html[data-theme="steam-vgui2"] .text-white,
+html[data-theme="steam-vgui2"] .text-slate-100,
+html[data-theme="steam-vgui2"] .text-slate-200 {
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] .text-slate-300,
+html[data-theme="steam-vgui2"] .text-slate-400,
+html[data-theme="steam-vgui2"] .text-slate-500,
+html[data-theme="steam-vgui2"] .text-slate-600 {
+  color: var(--vgui-text-muted) !important;
+}
+
+html[data-theme="steam-vgui2"] .text-orange-200,
+html[data-theme="steam-vgui2"] .text-orange-300,
+html[data-theme="steam-vgui2"] .text-orange-400,
+html[data-theme="steam-vgui2"] .text-amber-200,
+html[data-theme="steam-vgui2"] .text-amber-300,
+html[data-theme="steam-vgui2"] .text-amber-400,
+html[data-theme="steam-vgui2"] .text-cyan-100,
+html[data-theme="steam-vgui2"] .text-cyan-200,
+html[data-theme="steam-vgui2"] .text-cyan-300,
+html[data-theme="steam-vgui2"] .text-cyan-400 {
+  color: var(--vgui-accent) !important;
+}
+
+html[data-theme="steam-vgui2"] .text-emerald-200,
+html[data-theme="steam-vgui2"] .text-emerald-200\/70,
+html[data-theme="steam-vgui2"] .text-emerald-200\/80,
+html[data-theme="steam-vgui2"] .text-emerald-300,
+html[data-theme="steam-vgui2"] .text-emerald-300\/80,
+html[data-theme="steam-vgui2"] .text-emerald-400 {
+  color: var(--vgui-success) !important;
+}
+
+html[data-theme="steam-vgui2"] .text-red-200,
+html[data-theme="steam-vgui2"] .text-red-300,
+html[data-theme="steam-vgui2"] .text-red-400 {
+  color: var(--vgui-error) !important;
+}
+
+html[data-theme="steam-vgui2"] code {
+  background-color: var(--vgui-bg-deep) !important;
+  color: var(--vgui-accent) !important;
+  padding: 0 3px !important;
+  border: 1px solid var(--vgui-border-dark) !important;
+}
+
+/* 5. Brand Emblem */
+html[data-theme="steam-vgui2"] [data-vgui-brand="true"] {
+  background-color: var(--vgui-bg-panel) !important;
+  color: var(--vgui-accent) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+  width: 30px !important;
+  height: 30px !important;
+  font-size: 14px !important;
+}
+
+/* 6. 3D 1px Solid Bevel Surfaces */
+/* Clear modern dark backgrounds on generic wrapper containers */
+html[data-theme="steam-vgui2"] .bg-slate-950,
+html[data-theme="steam-vgui2"] .bg-slate-950\/40,
+html[data-theme="steam-vgui2"] .bg-slate-950\/50,
+html[data-theme="steam-vgui2"] .bg-slate-950\/60,
+html[data-theme="steam-vgui2"] .bg-slate-950\/70,
+html[data-theme="steam-vgui2"] .bg-slate-950\/80,
+html[data-theme="steam-vgui2"] .bg-slate-950\/85,
+html[data-theme="steam-vgui2"] .bg-slate-950\/90,
+html[data-theme="steam-vgui2"] .bg-slate-950\/95 {
+  background-color: var(--vgui-bg-inset) !important;
+  border-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] .bg-slate-900,
+html[data-theme="steam-vgui2"] .bg-slate-900\/40,
+html[data-theme="steam-vgui2"] .bg-slate-900\/60,
+html[data-theme="steam-vgui2"] .bg-slate-900\/70,
+html[data-theme="steam-vgui2"] .bg-slate-900\/80,
+html[data-theme="steam-vgui2"] .bg-slate-900\/90,
+html[data-theme="steam-vgui2"] .bg-slate-900\/95 {
+  background-color: var(--vgui-bg-panel) !important;
+  border-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] .bg-slate-800,
+html[data-theme="steam-vgui2"] .bg-slate-800\/80 {
+  background-color: var(--vgui-bg-main) !important;
+  border-color: var(--vgui-border-dark) !important;
+}
+
+/* Window / Elevated Panel — 1px outset bevel */
+html[data-theme="steam-vgui2"] header,
+html[data-theme="steam-vgui2"] aside > div,
+html[data-theme="steam-vgui2"] [data-vgui-surface="window"],
+html[data-theme="steam-vgui2"] [data-vgui-tabpanel="true"] {
+  background-color: var(--vgui-bg-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] header {
+  border-left-width: 0 !important;
+  border-right-width: 0 !important;
+  border-top-width: 0 !important;
+  border-bottom: 1px solid var(--vgui-border-dark) !important;
+  box-shadow: 0 1px 0 0 var(--vgui-divider-light) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-surface="panel"] {
+  background-color: var(--vgui-bg-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+/* Secondary Groupbox — etched 1px groove (zero blur!) */
+html[data-theme="steam-vgui2"] [data-vgui-surface="groupbox"] {
+  background-color: var(--vgui-bg-panel) !important;
+  border: 1px solid var(--vgui-border-dark) !important;
+  box-shadow:
+    inset 1px 1px 0 0 var(--vgui-divider-light),
+    1px 1px 0 0 var(--vgui-divider-light) !important;
+}
+
+/* Inset Well — 1px sunken bevel */
+html[data-theme="steam-vgui2"] [data-vgui-surface="inset"] {
+  background-color: var(--vgui-bg-inset) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+}
+
+/* Deep Well (console log, media viewport outer frame) */
+html[data-theme="steam-vgui2"] [data-vgui-surface="deep"] {
+  background-color: var(--vgui-bg-deep) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-surface="deep"] pre,
+html[data-theme="steam-vgui2"] pre[data-vgui-surface="deep"] {
+  background-color: var(--vgui-bg-deep) !important;
+  color: var(--vgui-success) !important;
+}
+
+/* Outer media preview frame ONLY (never alter canvas/player Shadow DOM internals) */
+html[data-theme="steam-vgui2"] [data-vgui-media-frame="true"] {
+  background-color: var(--vgui-bg-deep) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+  padding: 2px !important;
+}
+
+/* Etched horizontal dividers — 2 touching solid 1px lines */
+html[data-theme="steam-vgui2"] hr,
+html[data-theme="steam-vgui2"] [data-vgui-divider="true"],
+html[data-theme="steam-vgui2"] .border-t {
+  border-top: 1px solid var(--vgui-border-dark) !important;
+  box-shadow: inset 0 1px 0 0 var(--vgui-divider-light) !important;
+}
+
+html[data-theme="steam-vgui2"] article {
+  background-color: var(--vgui-bg-panel) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+/* Neutralize left/right Studio wrapper sections that are just layout columns */
+html[data-theme="steam-vgui2"] [data-vgui-tabgroup="true"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-tabgroup="true"] > [data-vgui-tabpanel="true"] {
+  margin-top: 0 !important;
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-tabgroup="true"] > [data-vgui-status] {
+  margin-top: 6px !important;
+  margin-bottom: 6px !important;
+}
+
+/* 7. Buttons — Classic Outset / Pressed Inset / Engraved Disabled */
+html[data-theme="steam-vgui2"] button,
+html[data-theme="steam-vgui2"] [data-vgui-btn],
+html[data-theme="steam-vgui2"] a[download],
+html[data-theme="steam-vgui2"] a[data-vgui-btn] {
+  background-color: var(--vgui-bg-main) !important;
+  color: var(--vgui-text-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  padding: 4px 10px !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="steam-vgui2"] button:hover:not(:disabled),
+html[data-theme="steam-vgui2"] [data-vgui-btn]:hover:not(:disabled),
+html[data-theme="steam-vgui2"] a[download]:hover,
+html[data-theme="steam-vgui2"] a[data-vgui-btn]:hover {
+  background-color: var(--vgui-bg-hover) !important;
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] button:active:not(:disabled),
+html[data-theme="steam-vgui2"] [data-vgui-btn]:active:not(:disabled),
+html[data-theme="steam-vgui2"] a[download]:active,
+html[data-theme="steam-vgui2"] a[data-vgui-btn]:active {
+  background-color: var(--vgui-bg-panel) !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+  padding: 5px 9px 3px 11px !important;
+}
+
+html[data-theme="steam-vgui2"] button:focus-visible,
+html[data-theme="steam-vgui2"] [data-vgui-btn]:focus-visible,
+html[data-theme="steam-vgui2"] a:focus-visible {
+  outline: 1px dotted var(--vgui-accent) !important;
+  outline-offset: -3px !important;
+}
+
+/* Engraved Disabled Buttons */
+html[data-theme="steam-vgui2"] button:disabled,
+html[data-theme="steam-vgui2"] [data-vgui-btn]:disabled {
+  background-color: var(--vgui-bg-main) !important;
+  opacity: 1 !important;
+  color: var(--vgui-text-disabled) !important;
+  text-shadow: 1px 1px 0 var(--vgui-text-disabled-shadow) !important;
+  cursor: not-allowed !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] button:disabled *,
+html[data-theme="steam-vgui2"] [data-vgui-btn]:disabled * {
+  color: var(--vgui-text-disabled) !important;
+  text-shadow: 1px 1px 0 var(--vgui-text-disabled-shadow) !important;
+}
+
+/* Primary CTA Buttons */
+html[data-theme="steam-vgui2"] button[data-vgui-variant="primary"],
+html[data-theme="steam-vgui2"] [data-vgui-variant="primary"] {
+  background-color: var(--vgui-bg-main) !important;
+  color: var(--vgui-accent) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+}
+
+html[data-theme="steam-vgui2"] button[data-vgui-variant="primary"]:hover:not(:disabled),
+html[data-theme="steam-vgui2"] [data-vgui-variant="primary"]:hover:not(:disabled) {
+  background-color: var(--vgui-bg-hover) !important;
+  color: var(--vgui-accent-hover) !important;
+}
+
+html[data-theme="steam-vgui2"] button[data-vgui-variant="primary"]:disabled,
+html[data-theme="steam-vgui2"] [data-vgui-variant="primary"]:disabled {
+  color: var(--vgui-text-disabled) !important;
+  text-shadow: 1px 1px 0 var(--vgui-text-disabled-shadow) !important;
+}
+
+/* Danger / Destructive Buttons */
+html[data-theme="steam-vgui2"] button[data-vgui-variant="danger"],
+html[data-theme="steam-vgui2"] [data-vgui-variant="danger"] {
+  background-color: var(--vgui-bg-main) !important;
+  color: var(--vgui-error) !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme="steam-vgui2"] button[data-vgui-variant="danger"]:hover:not(:disabled),
+html[data-theme="steam-vgui2"] [data-vgui-variant="danger"]:hover:not(:disabled) {
+  background-color: var(--vgui-error) !important;
+  color: var(--vgui-selected-text) !important;
+}
+
+/* Theme Toggle Button */
+html[data-theme="steam-vgui2"] [data-vgui-toggle="true"] {
+  background-color: var(--vgui-bg-main) !important;
+  color: var(--vgui-accent) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  padding: 4px 8px !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-toggle="true"][data-vgui-selected="true"] {
+  background-color: var(--vgui-selected-bg) !important;
+  color: var(--vgui-selected-text) !important;
+}
+
+/* Selected State (items, option buttons, cards, rows) */
+html[data-theme="steam-vgui2"] [data-vgui-selected="true"] {
+  background-color: var(--vgui-selected-bg) !important;
+  color: var(--vgui-selected-text) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-accent-hover) !important;
+  border-left-color: var(--vgui-accent-hover) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-selected="true"]:hover:not(:disabled) {
+  background-color: var(--vgui-selected-bg) !important;
+  color: var(--vgui-selected-text) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-selected="true"] span:not([data-vgui-swatch="true"]):not([data-vgui-badge="true"]),
+html[data-theme="steam-vgui2"] [data-vgui-selected="true"] p,
+html[data-theme="steam-vgui2"] [data-vgui-selected="true"] strong,
+html[data-theme="steam-vgui2"] [data-vgui-selected="true"] h3,
+html[data-theme="steam-vgui2"] [data-vgui-selected="true"] h4,
+html[data-theme="steam-vgui2"] [data-vgui-selected="true"] label {
+  color: var(--vgui-selected-text) !important;
+}
+
+/* Keep swatch chips displaying their true accent color */
+html[data-theme="steam-vgui2"] [data-vgui-swatch="true"] {
+  display: inline-block !important;
+  width: 10px !important;
+  height: 10px !important;
+  min-width: 10px !important;
+  min-height: 10px !important;
+  border: 1px solid var(--vgui-border-dark) !important;
+  vertical-align: middle !important;
+}
+
+/* 8. Folder Tabs (Top Navbar, Studio 6-Tabs, Sub-Tab Strips) */
+html[data-theme="steam-vgui2"] [data-vgui-tablist] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+  gap: 2px !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin-bottom: -1px !important;
+  position: relative;
+  z-index: 2;
+  box-shadow: none !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-tablist="top"] {
+  margin-bottom: 0 !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-tablist] > [data-vgui-tab] {
+  background-color: var(--vgui-bg-panel) !important;
+  color: var(--vgui-text-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+  padding: 5px 10px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.03em !important;
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-tablist] > [data-vgui-tab]:hover:not(:disabled):not([data-vgui-active="true"]) {
+  background-color: var(--vgui-bg-hover) !important;
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-tablist] > [data-vgui-tab]:active:not(:disabled) {
+  padding: 5px 10px !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-tablist] > [data-vgui-tab][data-vgui-active="true"] {
+  background-color: var(--vgui-bg-main) !important;
+  color: var(--vgui-accent) !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-bg-main) !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  position: relative;
+  z-index: 3;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-tablist] > [data-vgui-tab][data-vgui-active="true"] * {
+  color: var(--vgui-accent) !important;
+}
+
+/* Segmented mini-tabs inside header controls (e.g. HyperFrames/Canvas/Thumbnail) */
+html[data-theme="steam-vgui2"] [data-vgui-tablist="compact"] {
+  margin-bottom: 0 !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-tablist="compact"] > [data-vgui-tab] {
+  padding: 3px 8px !important;
+  font-size: 10px !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-tablist="compact"] > [data-vgui-tab][data-vgui-active="true"] {
+  background-color: var(--vgui-selected-bg) !important;
+  color: var(--vgui-selected-text) !important;
+  border-top-color: var(--vgui-accent-hover) !important;
+  border-left-color: var(--vgui-accent-hover) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+  padding: 3px 8px !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-tablist="compact"] > [data-vgui-tab][data-vgui-active="true"] * {
+  color: var(--vgui-selected-text) !important;
+}
+
+/* 9. Inputs, Textareas & Selects */
+html[data-theme="steam-vgui2"] input[type="text"],
+html[data-theme="steam-vgui2"] input[type="url"],
+html[data-theme="steam-vgui2"] input[type="number"],
+html[data-theme="steam-vgui2"] input[type="search"],
+html[data-theme="steam-vgui2"] input[type="email"],
+html[data-theme="steam-vgui2"] input[type="password"],
+html[data-theme="steam-vgui2"] textarea,
+html[data-theme="steam-vgui2"] select {
+  background-color: var(--vgui-bg-inset) !important;
+  color: var(--vgui-text-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+  padding: 4px 6px !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  outline: none !important;
+}
+
+html[data-theme="steam-vgui2"] input::placeholder,
+html[data-theme="steam-vgui2"] textarea::placeholder {
+  color: var(--vgui-text-muted) !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="steam-vgui2"] input[type="text"]:focus,
+html[data-theme="steam-vgui2"] input[type="url"]:focus,
+html[data-theme="steam-vgui2"] input[type="number"]:focus,
+html[data-theme="steam-vgui2"] input[type="search"]:focus,
+html[data-theme="steam-vgui2"] textarea:focus,
+html[data-theme="steam-vgui2"] select:focus {
+  border-color: var(--vgui-accent) !important;
+  outline: none !important;
+}
+
+html[data-theme="steam-vgui2"] select option {
+  background-color: var(--vgui-bg-main) !important;
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] select option:checked,
+html[data-theme="steam-vgui2"] select option:hover {
+  background-color: var(--vgui-selected-bg) !important;
+  color: var(--vgui-selected-text) !important;
+}
+
+html[data-theme="steam-vgui2"] input:disabled,
+html[data-theme="steam-vgui2"] textarea:disabled,
+html[data-theme="steam-vgui2"] select:disabled {
+  color: var(--vgui-text-muted) !important;
+  opacity: 0.8 !important;
+  cursor: not-allowed !important;
+}
+
+/* 10. Checkboxes, Radios & Range Sliders */
+html[data-theme="steam-vgui2"] input[type="checkbox"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 13px !important;
+  height: 13px !important;
+  min-width: 13px !important;
+  min-height: 13px !important;
+  padding: 0 !important;
+  background-color: var(--vgui-bg-inset) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+}
+
+html[data-theme="steam-vgui2"] input[type="checkbox"]:checked {
+  background-color: var(--vgui-bg-inset) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9'%3E%3Cpath d='M1 4.5 L3.4 7 L8 1.8' fill='none' stroke='%23C4B550' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 9px 9px !important;
+}
+
+html[data-theme="steam-vgui2"] input[type="checkbox"]:focus-visible {
+  outline: 1px dotted var(--vgui-accent) !important;
+  outline-offset: 1px !important;
+}
+
+html[data-theme="steam-vgui2"] input[type="radio"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 13px !important;
+  height: 13px !important;
+  min-width: 13px !important;
+  min-height: 13px !important;
+  padding: 0 !important;
+  background-color: var(--vgui-bg-inset) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+  cursor: pointer !important;
+}
+
+html[data-theme="steam-vgui2"] input[type="radio"]:checked {
+  background-color: var(--vgui-bg-inset) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5' viewBox='0 0 5 5'%3E%3Crect width='5' height='5' fill='%23C4B550'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 5px 5px !important;
+}
+
+html[data-theme="steam-vgui2"] input[type="range"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background-color: transparent !important;
+  height: 16px !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+html[data-theme="steam-vgui2"] input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px !important;
+  background-color: var(--vgui-bg-deep) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+}
+
+html[data-theme="steam-vgui2"] input[type="range"]::-webkit-slider-thumb {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 10px !important;
+  height: 16px !important;
+  margin-top: -7px !important;
+  background-color: var(--vgui-bg-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+  cursor: pointer !important;
+}
+
+html[data-theme="steam-vgui2"] input[type="range"]::-moz-range-track {
+  height: 4px !important;
+  background-color: var(--vgui-bg-deep) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+}
+
+html[data-theme="steam-vgui2"] input[type="range"]::-moz-range-thumb {
+  width: 10px !important;
+  height: 16px !important;
+  background-color: var(--vgui-bg-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+  border-radius: 0 !important;
+  cursor: pointer !important;
+}
+
+/* 11. Segmented Progress Bars */
+html[data-theme="steam-vgui2"] [data-vgui-progress-track="true"] {
+  background-color: var(--vgui-bg-inset) !important;
+  height: 16px !important;
+  padding: 2px !important;
+  overflow: hidden !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-progress-fill="true"] {
+  height: 100% !important;
+  background-color: transparent !important;
+  background-image: repeating-linear-gradient(
+    to right,
+    #C4B550 0px,
+    #C4B550 8px,
+    transparent 8px,
+    transparent 10px
+  ) !important;
+}
+
+/* 12. Tables & Lists */
+html[data-theme="steam-vgui2"] table {
+  background-color: var(--vgui-bg-inset) !important;
+  border-collapse: collapse !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+}
+
+html[data-theme="steam-vgui2"] th {
+  background-color: var(--vgui-bg-main) !important;
+  color: var(--vgui-text-main) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  padding: 4px 6px !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] td {
+  padding: 3px 6px !important;
+  border-bottom: 1px solid var(--vgui-divider-light) !important;
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] tr[data-vgui-selected="true"] td {
+  background-color: var(--vgui-selected-bg) !important;
+  color: var(--vgui-selected-text) !important;
+}
+
+/* 13. Badges, Tags & Status Alerts */
+html[data-theme="steam-vgui2"] [data-vgui-badge="true"] {
+  background-color: var(--vgui-bg-inset) !important;
+  color: var(--vgui-text-main) !important;
+  border: 1px solid var(--vgui-border-dark) !important;
+  padding: 1px 5px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-status="success"] {
+  background-color: var(--vgui-bg-inset) !important;
+  border: 1px solid var(--vgui-success) !important;
+  color: var(--vgui-success) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-status="success"] * {
+  color: var(--vgui-success) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-status="warning"] {
+  background-color: var(--vgui-bg-inset) !important;
+  border: 1px solid var(--vgui-accent) !important;
+  color: var(--vgui-accent) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-status="warning"] * {
+  color: var(--vgui-accent) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-status="error"] {
+  background-color: var(--vgui-bg-inset) !important;
+  border: 1px solid var(--vgui-error) !important;
+  border-left: 3px solid var(--vgui-error) !important;
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-status="error"] * {
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-badge="true"][data-vgui-status="error"] {
+  background-color: var(--vgui-error) !important;
+  border: 1px solid var(--vgui-border-dark) !important;
+  color: var(--vgui-selected-text) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-badge="true"][data-vgui-status="error"] * {
+  color: var(--vgui-selected-text) !important;
+}
+
+/* Status indicator square dots (preserve true swatch chip colors!) */
+html[data-theme="steam-vgui2"] .bg-emerald-400:not([data-vgui-swatch="true"]),
+html[data-theme="steam-vgui2"] .bg-emerald-500:not([data-vgui-swatch="true"]) {
+  background-color: var(--vgui-success) !important;
+}
+
+html[data-theme="steam-vgui2"] .bg-amber-400:not([data-vgui-swatch="true"]),
+html[data-theme="steam-vgui2"] .bg-orange-400:not([data-vgui-swatch="true"]),
+html[data-theme="steam-vgui2"] .bg-orange-500:not([data-vgui-swatch="true"]) {
+  background-color: var(--vgui-accent) !important;
+}
+
+html[data-theme="steam-vgui2"] .bg-red-400:not([data-vgui-swatch="true"]),
+html[data-theme="steam-vgui2"] .bg-red-500:not([data-vgui-swatch="true"]) {
+  background-color: var(--vgui-error) !important;
+}
+
+/* Subtle colored bg pills remapped safely to olive */
+html[data-theme="steam-vgui2"] .bg-orange-500\/10,
+html[data-theme="steam-vgui2"] .bg-orange-500\/15,
+html[data-theme="steam-vgui2"] .bg-orange-500\/5,
+html[data-theme="steam-vgui2"] .bg-amber-500\/10,
+html[data-theme="steam-vgui2"] .bg-amber-500\/15,
+html[data-theme="steam-vgui2"] .bg-amber-500\/20,
+html[data-theme="steam-vgui2"] .bg-cyan-500\/10,
+html[data-theme="steam-vgui2"] .bg-cyan-500\/15,
+html[data-theme="steam-vgui2"] .bg-emerald-500\/10,
+html[data-theme="steam-vgui2"] .bg-emerald-500\/15,
+html[data-theme="steam-vgui2"] .bg-emerald-500\/5,
+html[data-theme="steam-vgui2"] .bg-red-500\/10,
+html[data-theme="steam-vgui2"] .bg-red-500\/15,
+html[data-theme="steam-vgui2"] .bg-red-500\/20 {
+  background-color: var(--vgui-bg-inset) !important;
+}
+
+/* 14. Timeline Segment Strip */
+html[data-theme="steam-vgui2"] [data-vgui-timeline-track="true"] {
+  background-color: var(--vgui-bg-inset) !important;
+  padding: 2px !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-timeline-seg="true"] {
+  background-color: var(--vgui-bg-panel) !important;
+  padding: 0 !important;
+  height: 10px !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-timeline-seg="true"][data-vgui-active="true"] {
+  background-color: var(--vgui-accent) !important;
+}
+
+/* 15. Chat Bubbles */
+html[data-theme="steam-vgui2"] [data-vgui-chat-msg="user"] {
+  background-color: var(--vgui-bg-panel) !important;
+  color: var(--vgui-selected-text) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+  border-left: 2px solid var(--vgui-selected-bg) !important;
+  padding: 6px 8px !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-chat-msg="gemini"] {
+  background-color: var(--vgui-bg-inset) !important;
+  color: var(--vgui-text-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+  padding: 6px 8px !important;
+}
+
+/* 16. Future-Proof Modals / Dialogs */
+html[data-theme="steam-vgui2"] [data-vgui-modal-backdrop="true"] {
+  background-color: rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-theme="steam-vgui2"] [role="dialog"],
+html[data-theme="steam-vgui2"] [aria-modal="true"],
+html[data-theme="steam-vgui2"] [data-vgui-modal="true"] {
+  background-color: var(--vgui-bg-main) !important;
+  color: var(--vgui-text-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-modal-header="true"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background-color: var(--vgui-bg-main) !important;
+  color: var(--vgui-text-main) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  padding: 4px 6px !important;
+  border-bottom: 1px solid var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-modal-close="true"] {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  padding: 0 !important;
+  font-size: 11px !important;
+  line-height: 16px !important;
+  text-align: center !important;
+  background-color: var(--vgui-bg-main) !important;
+  color: var(--vgui-text-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+
+/* 17. Linear Stepper & Completion Card (Isolated VGUI2 Overrides) */
+html[data-theme="steam-vgui2"] [data-vgui-stepper="true"] {
+  background-color: var(--vgui-bg-inset) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+  padding: 6px 8px !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-stepper="true"] > div > div[aria-hidden="true"] {
+  background-color: var(--vgui-border-dark) !important;
+  border-bottom: 1px solid var(--vgui-divider-light) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-step-state],
+html[data-theme="steam-vgui2"] [data-vgui-trophy="true"] {
+  background: transparent !important;
+  border: none !important;
+  padding: 2px !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-step-state]:hover:not(:disabled) {
+  background-color: var(--vgui-bg-hover) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-step-state="pending"] > span:first-child {
+  background-color: var(--vgui-bg-panel) !important;
+  color: var(--vgui-text-muted) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-step-state="pending"] > span:last-child {
+  color: var(--vgui-text-muted) !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-step-state="completed"] > span:first-child {
+  background-color: var(--vgui-bg-main) !important;
+  color: var(--vgui-success) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-step-state="completed"] > span:last-child {
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-step-state="current"] > span:first-child {
+  background-color: var(--vgui-selected-bg) !important;
+  color: var(--vgui-selected-text) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-accent-hover) !important;
+  border-left-color: var(--vgui-accent-hover) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-step-state="current"] > span:last-child {
+  color: var(--vgui-accent) !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-trophy="true"] > span:first-child,
+html[data-theme="steam-vgui2"] div[data-vgui-trophy="true"] {
+  background-color: var(--vgui-bg-panel) !important;
+  color: var(--vgui-text-muted) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-trophy="true"][data-vgui-trophy-unlocked="true"] > span:first-child,
+html[data-theme="steam-vgui2"] div[data-vgui-trophy="true"][data-vgui-trophy-unlocked="true"] {
+  background-color: var(--vgui-selected-bg) !important;
+  color: var(--vgui-accent-hover) !important;
+  border-top-color: var(--vgui-accent-hover) !important;
+  border-left-color: var(--vgui-accent-hover) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-trophy="true"][data-vgui-trophy-unlocked="true"] > span:last-child {
+  color: var(--vgui-accent) !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-completion="true"] {
+  background-color: var(--vgui-bg-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-accent) !important;
+  border-left-color: var(--vgui-accent) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-completion="true"] h2 span {
+  color: var(--vgui-accent) !important;
+}
+
+/* 18. Step 1 Story Origin, Cards, Sticky Action Bar & Modal Polish */
+html[data-theme="steam-vgui2"] [data-vgui-origin-card="true"] {
+  background-color: var(--vgui-bg-panel) !important;
+  color: var(--vgui-text-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+  padding: 8px !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-origin-card="true"]:hover:not([data-vgui-selected="true"]) {
+  background-color: var(--vgui-bg-hover) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-origin-card="true"][data-vgui-selected="true"] {
+  background-color: var(--vgui-selected-bg) !important;
+  color: var(--vgui-selected-text) !important;
+  border-top-color: var(--vgui-accent-hover) !important;
+  border-left-color: var(--vgui-accent-hover) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-origin-card="true"][data-vgui-selected="true"] h3,
+html[data-theme="steam-vgui2"] [data-vgui-origin-card="true"][data-vgui-selected="true"] p,
+html[data-theme="steam-vgui2"] [data-vgui-origin-card="true"][data-vgui-selected="true"] span:not([data-vgui-badge="true"]) {
+  color: var(--vgui-selected-text) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-origin-card="true"] button {
+  color: var(--vgui-text-main) !important;
+  background-color: var(--vgui-bg-main) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-origin-card="true"] button:hover:not(:disabled) {
+  background-color: var(--vgui-bg-hover) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-sticky-bar="true"] {
+  background-color: #4C5844 !important;
+  color: var(--vgui-text-main) !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-light) !important;
+  border-left-color: var(--vgui-border-light) !important;
+  border-right-color: var(--vgui-border-dark) !important;
+  border-bottom-color: var(--vgui-border-dark) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 8px 10px !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-sticky-bar="true"] p {
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] .overflow-x-auto > [data-vgui-stepper="true"] {
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-top-color: var(--vgui-border-dark) !important;
+  border-left-color: var(--vgui-border-dark) !important;
+  border-right-color: var(--vgui-border-light) !important;
+  border-bottom-color: var(--vgui-border-light) !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+html[data-theme="steam-vgui2"] [role="dialog"] h3,
+html[data-theme="steam-vgui2"] [aria-modal="true"] h3,
+html[data-theme="steam-vgui2"] [data-vgui-modal="true"] h3,
+html[data-theme="steam-vgui2"] [role="dialog"] h4,
+html[data-theme="steam-vgui2"] [aria-modal="true"] h4,
+html[data-theme="steam-vgui2"] [data-vgui-modal="true"] h4 {
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] [role="dialog"] p,
+html[data-theme="steam-vgui2"] [aria-modal="true"] p,
+html[data-theme="steam-vgui2"] [data-vgui-modal="true"] p {
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] [role="dialog"] button,
+html[data-theme="steam-vgui2"] [aria-modal="true"] button,
+html[data-theme="steam-vgui2"] [data-vgui-modal="true"] button {
+  color: var(--vgui-text-main) !important;
+}
+
+html[data-theme="steam-vgui2"] [role="dialog"] button[data-vgui-variant="primary"],
+html[data-theme="steam-vgui2"] [aria-modal="true"] button[data-vgui-variant="primary"],
+html[data-theme="steam-vgui2"] [data-vgui-modal="true"] button[data-vgui-variant="primary"] {
+  color: var(--vgui-accent) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-modal="true"] > div:last-child {
+  background-color: var(--vgui-bg-panel) !important;
+  border-top: 1px solid var(--vgui-border-dark) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-origin-card="true"] button[data-vgui-variant="primary"] {
+  color: var(--vgui-accent) !important;
+}
+
+html[data-theme="steam-vgui2"] [data-vgui-origin-card="true"][data-vgui-selected="true"] [data-vgui-badge="true"] {
+  background-color: var(--vgui-bg-deep) !important;
+  color: var(--vgui-accent) !important;
+  border-color: var(--vgui-border-dark) !important;
+}

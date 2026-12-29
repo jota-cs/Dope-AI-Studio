@@ -1,0 +1,14 @@
+{
+  "name": "dope-ai-video-studio-local",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "doctor": "node scripts/setup.mjs --check-only",
+    "dev": "node scripts/dev.mjs",
+    "start:lan": "npm run build && node backend/dist/server.js",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build"
+  }
+}
