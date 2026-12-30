@@ -1,6 +1,31 @@
+function isLocalhostHost(host: string): boolean {
+  const normalized = host.trim().toLowerCase();
+  return (
+    normalized === 'localhost' ||
+    normalized === '127.0.0.1' ||
+    normalized === '::1' ||
+    normalized === '[::1]'
+  );
+}
+
+function shouldIgnoreConfiguredUrl(configured: string): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const parsed = new URL(configured);
+    return (
+      isLocalhostHost(parsed.hostname) &&
+      !isLocalhostHost(window.location.hostname)
+    );
+  } catch {
+    return false;
+  }
+}
+
 function resolveDefaultApiUrl(): string {
   const configured = import.meta.env.VITE_API_URL?.trim();
-  if (configured) return configured.replace(/\/+$/, '');
+  if (configured && !shouldIgnoreConfiguredUrl(configured)) {
+    return configured.replace(/\/+$/, '');
+  }
   if (typeof window !== 'undefined') {
     const { protocol, hostname, port } = window.location;
     // Quando servido integrado pelo Express (produção/LAN), usa mesma origem (sem CORS)
